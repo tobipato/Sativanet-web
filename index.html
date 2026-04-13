@@ -1,45 +1,1045 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sativanet (SVN)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sativanet — El ecosistema cannábico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #020812;
+      --bg2:       #030a14;
+      --green:     #00e5ff;
+      --green-dim: #0088cc;
+      --text:      #cce8f4;
+      --text-dim:  #3a6a8a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS BACKGROUND ── */
+    #circuit-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    nav, main, footer { position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background: rgba(2, 13, 5, 0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 230, 118, 0.08);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+    }
+
+    .nav-logo span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 4px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    nav ul a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: transparent;
+      border: 1px solid rgba(0,230,118,0.5);
+      color: var(--green);
+      padding: 0.5rem 1.4rem;
+      border-radius: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-cta:hover {
+      background: var(--green);
+      color: var(--bg);
+      box-shadow: 0 0 20px rgba(0,230,118,0.35);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+    }
+
+    .hero-logo {
+      width: 130px;
+      height: 130px;
+      margin-bottom: 2.5rem;
+      filter: drop-shadow(0 0 35px rgba(0, 230, 118, 0.45));
+      animation: float 5s ease-in-out infinite;
+      border-radius: 18px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 8px;
+      text-shadow: 0 0 60px rgba(0, 230, 118, 0.25);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: var(--green);
+      font-weight: 300;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      color: var(--text-dim);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--bg);
+      padding: 0.9rem 2.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 0 25px rgba(0, 230, 118, 0.3);
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 50px rgba(0, 230, 118, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(0, 230, 118, 0.3);
+      color: var(--text);
+      padding: 0.9rem 2.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-dim);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 2rem; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .divider {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--green), transparent);
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .section-text {
+      color: var(--text-dim);
+      font-size: 1rem;
+      line-height: 1.85;
+      max-width: 600px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: rgba(4, 15, 7, 0.7); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 2.5rem;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .about-card {
+      background: rgba(0, 230, 118, 0.03);
+      border: 1px solid rgba(0, 230, 118, 0.1);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      transition: all 0.3s;
+    }
+
+    .about-card:hover {
+      border-color: rgba(0, 230, 118, 0.3);
+      background: rgba(0, 230, 118, 0.06);
+      transform: translateY(-3px);
+    }
+
+    .about-card-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+
+    .about-card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .about-card p {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    /* ── TOKEN ── */
+    #token { background: var(--bg); }
+
+    .token-box {
+      margin-top: 3rem;
+      background: rgba(0, 230, 118, 0.03);
+      border: 1px solid rgba(0, 230, 118, 0.12);
+      border-radius: 18px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+    }
+
+    .token-stat { text-align: center; }
+
+    .token-stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+      text-shadow: 0 0 20px rgba(0,230,118,0.3);
+    }
+
+    .token-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .token-address {
+      margin-top: 1.5rem;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(0, 230, 118, 0.08);
+      border-radius: 12px;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .token-address-label {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+
+    .token-address-value {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: var(--green);
+      opacity: 0.85;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(0,230,118,0.25);
+      color: var(--green);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      transition: all 0.3s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .copy-btn:hover { background: rgba(0,230,118,0.08); border-color: var(--green); }
+
+    .solscan-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .solscan-link:hover { color: var(--green); }
+
+    /* ── ROADMAP ── */
+    #roadmap { background: rgba(4, 15, 7, 0.7); }
+
+    .roadmap-list {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      max-width: 680px;
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .roadmap-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 42px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(0,230,118,0.1);
+    }
+
+    .roadmap-item.done::before { background: rgba(0,230,118,0.35); }
+
+    .roadmap-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .roadmap-item.done .roadmap-dot {
+      background: var(--green);
+      color: var(--bg);
+      box-shadow: 0 0 25px rgba(0,230,118,0.45);
+    }
+
+    .roadmap-item.active .roadmap-dot {
+      background: transparent;
+      border: 2px solid var(--green);
+      color: var(--green);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .roadmap-item.upcoming .roadmap-dot {
+      background: transparent;
+      border: 2px solid rgba(0,230,118,0.15);
+      color: var(--text-dim);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(0,230,118,0.25); }
+      50%       { box-shadow: 0 0 28px rgba(0,230,118,0.55); }
+    }
+
+    .roadmap-content { padding-top: 0.5rem; }
+
+    .roadmap-tag {
+      font-size: 0.65rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .tag-done    { color: var(--green); }
+    .tag-active  { color: #ffb300; }
+    .tag-upcoming{ color: var(--text-dim); }
+
+    .roadmap-content h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .roadmap-content p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    /* ── ECOSYSTEM ── */
+    #ecosystem { background: var(--bg); }
+
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .eco-card {
+      background: rgba(0,230,118,0.03);
+      border: 1px solid rgba(0,230,118,0.08);
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.35s;
+    }
+
+    .eco-card:hover {
+      border-color: rgba(0,230,118,0.28);
+      transform: translateY(-5px);
+      background: rgba(0,230,118,0.06);
+    }
+
+    .eco-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+
+    .eco-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .eco-card p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+    }
+
+    /* ── COMMUNITY ── */
+    #community {
+      background: rgba(4,15,7,0.85);
+      text-align: center;
+    }
+
+    #community .section-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #community .divider {
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      width: 80px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border: 1px solid rgba(0,230,118,0.18);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: rgba(0,230,118,0.04);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(0,230,118,0.07);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(2,13,5,0.6);
+    }
+
+    .footer-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      color: var(--green);
+      letter-spacing: 4px;
+    }
+
+    .footer-info {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .footer-info a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-info a:hover { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-cards { grid-template-columns: 1fr 1fr; }
+      footer { padding: 2rem 1.5rem; justify-content: center; text-align: center; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial; padding: 2rem;">
-  <h1 style="color: #2e7d32;">Sativanet (SVN)</h1>
-  <p>Token creado en Solana para el ecosistema del cannabis medicinal.</p>
+<body>
 
-  <h2>¿Para qué sirve?</h2>
+<canvas id="circuit-bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="SVN">
+    <span>SATIVANET</span>
+  </a>
   <ul>
-    <li>Reemplazo de donaciones en ONGs</li>
-    <li>Medio de intercambio en comercios del sector</li>
-    <li>Base para integrar una IA educativa</li>
+    <li><a href="#about">Proyecto</a></li>
+    <li><a href="#token">Token</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#ecosystem">Ecosistema</a></li>
   </ul>
+  <a href="#community" class="nav-cta">Comunidad</a>
+</nav>
 
-  <h2>IA Integrada</h2>
-  <p>Una inteligencia artificial que aprende de papers, libros y evidencia científica para brindar información validada a los usuarios.</p>
+<main>
 
-  <h2>Roadmap</h2>
-  <ol>
-    <li>Creación del token (completo)</li>
-    <li>Liquidez inicial y listados</li>
-    <li>Lanzamiento de la web</li>
-    <li>Integración con IA</li>
-  </ol>
+  <!-- HERO -->
+  <section id="hero">
+    <img src="logo.png" alt="Sativanet" class="hero-logo">
+    <h1 class="hero-title">SATIVANET</h1>
+    <p class="hero-subtitle">El ecosistema cannábico</p>
+    <p class="hero-desc">
+      Token SVN sobre Solana. Una red descentralizada que conecta pacientes,
+      cultivadores y organizaciones del cannabis medicinal.
+    </p>
+    <div class="hero-btns">
+      <a href="#token" class="btn-primary">Ver Token SVN</a>
+      <a href="#about" class="btn-secondary">Conocer más</a>
+    </div>
+    <div class="scroll-hint">
+      <svg width="14" height="22" viewBox="0 0 14 22" fill="none">
+        <rect x="1" y="1" width="12" height="20" rx="6" stroke="#4a7a5a" stroke-width="1.2"/>
+        <circle cx="7" cy="7" r="2" fill="#00e676">
+          <animateTransform attributeName="transform" type="translate"
+            values="0,0;0,7;0,0" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </section>
 
-  <footer style="margin-top: 3rem; font-size: 0.9rem; color: #555;">
-    Proyecto impulsado por Tres Siete Cinco
-  </footer>
-<!-- Sativanet AI Chatbot -->
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <p class="section-label">El Proyecto</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Más que un token.<br>Una infraestructura.</h2>
+      <div class="about-grid">
+        <div>
+          <p class="section-text">
+            Sativanet nace desde adentro del ecosistema. Impulsado por una ONG de cannabis medicinal en Argentina, SVN es la capa económica que conecta a todos los actores del sector.
+          </p>
+          <p class="section-text" style="margin-top:1.25rem;">
+            Los pacientes, cultivadores y organizaciones operan de forma fragmentada: sin sistemas transparentes, sin incentivos, sin una red común. SVN es la respuesta descentralizada a ese problema.
+          </p>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="about-card-icon">🏥</div>
+            <h4>Pacientes</h4>
+            <p>Acceso, recompensas y trazabilidad en el sistema de salud cannábico</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🌿</div>
+            <h4>Cultivadores</h4>
+            <p>Transacciones transparentes y conexión directa con la comunidad</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🤝</div>
+            <h4>ONGs</h4>
+            <p>Donaciones y financiamiento verificable en blockchain</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🤖</div>
+            <h4>IA Educativa</h4>
+            <p>Asistente entrenado en evidencia científica sobre cannabis medicinal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKEN -->
+  <section id="token">
+    <div class="section-inner">
+      <p class="section-label">El Token</p>
+      <div class="divider"></div>
+      <h2 class="section-title">SVN en Solana</h2>
+      <p class="section-text">Supply fijo. Mecanismo de quema. Construido sobre la red más rápida del ecosistema crypto.</p>
+
+      <div class="token-box">
+        <div class="token-stat">
+          <div class="token-stat-value">1B</div>
+          <div class="token-stat-label">Supply Total</div>
+        </div>
+        <div class="token-stat">
+          <div class="token-stat-value">SOL</div>
+          <div class="token-stat-label">Red</div>
+        </div>
+        <div class="token-stat">
+          <div class="token-stat-value">SVN</div>
+          <div class="token-stat-label">Símbolo</div>
+        </div>
+        <div class="token-stat">
+          <div class="token-stat-value">🔥</div>
+          <div class="token-stat-label">Burn Mechanism</div>
+        </div>
+      </div>
+
+      <div class="token-address">
+        <div>
+          <div class="token-address-label">Contract Address · Solana</div>
+          <div class="token-address-value" id="token-addr">6wuUkUUqtsSxoLknNdU7CqNZNM2DJFMyt8mgijTdmLdq</div>
+        </div>
+        <button class="copy-btn" onclick="copyAddress()">Copiar</button>
+      </div>
+      <a href="https://solscan.io/token/6wuUkUUqtsSxoLknNdU7CqNZNM2DJFMyt8mgijTdmLdq"
+         target="_blank" class="solscan-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        Ver en Solscan
+      </a>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="section-inner">
+      <p class="section-label">Hoja de Ruta</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Roadmap</h2>
+      <p class="section-text">Construcción pública, paso a paso. Sin promesas vacías.</p>
+
+      <div class="roadmap-list">
+
+        <div class="roadmap-item done">
+          <div class="roadmap-dot">✓</div>
+          <div class="roadmap-content">
+            <div class="roadmap-tag tag-done">Completado</div>
+            <h3>Creación del Token SVN</h3>
+            <p>Token SPL desplegado en Solana. Supply de 1.000.000.000. Mint authority revocada — supply fijo para siempre.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item active">
+          <div class="roadmap-dot">→</div>
+          <div class="roadmap-content">
+            <div class="roadmap-tag tag-active">En progreso</div>
+            <h3>Lanzamiento web + comunidad</h3>
+            <p>Plataforma pública, presencia en X, narrativa del proyecto y primeros holders reales.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item upcoming">
+          <div class="roadmap-dot">3</div>
+          <div class="roadmap-content">
+            <div class="roadmap-tag tag-upcoming">Próximo</div>
+            <h3>Liquidez inicial y listados</h3>
+            <p>Pool de liquidez en DEX de Solana. Primeras integraciones de intercambio descentralizado.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item upcoming">
+          <div class="roadmap-dot">4</div>
+          <div class="roadmap-content">
+            <div class="roadmap-tag tag-upcoming">Futuro</div>
+            <h3>Sistema de recompensas</h3>
+            <p>SVN como incentivo para pacientes, cultivadores y organizaciones del ecosistema cannábico.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-item upcoming">
+          <div class="roadmap-dot">5</div>
+          <div class="roadmap-content">
+            <div class="roadmap-tag tag-upcoming">Futuro</div>
+            <h3>IA Educativa integrada</h3>
+            <p>Asistente entrenado en cannabis medicinal disponible para la comunidad. Información validada, no folklore.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ECOSYSTEM -->
+  <section id="ecosystem">
+    <div class="section-inner">
+      <p class="section-label">Ecosistema</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Una red, múltiples actores</h2>
+      <p class="section-text">SVN conecta a todos los participantes bajo una infraestructura descentralizada común.</p>
+
+      <div class="eco-grid">
+        <div class="eco-card">
+          <div class="eco-icon">💊</div>
+          <h3>Pacientes</h3>
+          <p>Completan su perfil REPROCANN y son recompensados con SVN por participar activamente en la red.</p>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">🌱</div>
+          <h3>Cultivadores</h3>
+          <p>Registran su producción, conectan con pacientes y reciben pagos transparentes dentro del ecosistema.</p>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">🏛️</div>
+          <h3>Organizaciones</h3>
+          <p>ONGs y asociaciones reciben donaciones verificables y distribuyen recursos con trazabilidad total.</p>
+        </div>
+        <div class="eco-card">
+          <div class="eco-icon">🧠</div>
+          <h3>IA Cannábica</h3>
+          <p>Un asistente entrenado en papers científicos. Información validada para médicos, pacientes y comunidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community">
+    <div class="section-inner">
+      <p class="section-label">Comunidad</p>
+      <div class="divider"></div>
+      <h2 class="section-title">Sumate a la red</h2>
+      <p class="section-text" style="text-align:center;">
+        Sativanet se construye en público. Seguí el proceso, participá desde el inicio y sé parte de algo que importa.
+      </p>
+      <div class="social-links">
+        <a href="#" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.213 5.567zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          X (Twitter)
+        </a>
+        <a href="#" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.07-.78 4.18-1.82 6.97-3.02 8.38-3.6 3.99-1.66 4.82-1.95 5.36-1.96.12 0 .38.03.55.17.14.12.18.28.2.45-.02.07-.02.13-.03.27z"/>
+          </svg>
+          Telegram
+        </a>
+        <a href="https://solscan.io/token/6wuUkUUqtsSxoLknNdU7CqNZNM2DJFMyt8mgijTdmLdq"
+           target="_blank" class="social-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          Ver en Solscan
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">SATIVANET</div>
+  <div class="footer-info">
+    Proyecto impulsado por <a href="#">Tres Siete Cinco</a>
+    &nbsp;·&nbsp;
+    <a href="https://solscan.io/token/6wuUkUUqtsSxoLknNdU7CqNZNM2DJFMyt8mgijTdmLdq" target="_blank">Ver contrato en Solana</a>
+  </div>
+</footer>
+
 <script>
-  window.chatbaseConfig = {
-    chatbotId: "7JCVL2yn47kxVlvyZDU38",
-    theme: "light"
-  };
+// ═══════════════════════════════════════════════════════
+//  CIRCUIT BOARD ANIMATION
+// ═══════════════════════════════════════════════════════
+const canvas = document.getElementById('circuit-bg');
+const ctx    = canvas.getContext('2d');
+
+const CELL       = 55;   // grid cell size
+const TRACE_W    = 1.2;  // width of circuit trace lines
+const JUNCTION_R = 2;    // radius of pad dots at junctions
+
+let cols, rows, segments, pulses;
+
+// ── Resize ─────────────────────────────────────────────
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+// ── Build circuit geometry ──────────────────────────────
+function buildCircuit() {
+  cols = Math.ceil(canvas.width  / CELL) + 2;
+  rows = Math.ceil(canvas.height / CELL) + 2;
+
+  segments = [];
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = c * CELL;
+      const y = r * CELL;
+
+      // Horizontal segment to next column
+      if (c < cols - 1 && Math.random() > 0.28) {
+        segments.push({ x1: x, y1: y, x2: x + CELL, y2: y });
+      }
+
+      // Vertical segment to next row
+      if (r < rows - 1 && Math.random() > 0.28) {
+        segments.push({ x1: x, y1: y, x2: x, y2: y + CELL });
+      }
+    }
+  }
+}
+
+// ── Spawn a single pulse on a random segment ────────────
+function spawnPulse() {
+  if (!segments.length) return;
+  const seg = segments[Math.floor(Math.random() * segments.length)];
+  pulses.push({
+    seg,
+    t:     Math.random(),
+    speed: 0.004 + Math.random() * 0.007,
+    r:     1.8 + Math.random() * 2,
+    a:     0.55 + Math.random() * 0.45,
+  });
+}
+
+// ── Init everything ─────────────────────────────────────
+function init() {
+  resize();
+  buildCircuit();
+  pulses = [];
+  for (let i = 0; i < 35; i++) spawnPulse();
+}
+
+// ── Main draw loop ──────────────────────────────────────
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // 1. Draw static traces
+  ctx.strokeStyle = 'rgba(0, 150, 220, 0.12)';
+  ctx.lineWidth   = TRACE_W;
+  for (const s of segments) {
+    ctx.beginPath();
+    ctx.moveTo(s.x1, s.y1);
+    ctx.lineTo(s.x2, s.y2);
+    ctx.stroke();
+  }
+
+  // 2. Draw junction pads at every grid intersection
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      ctx.beginPath();
+      ctx.arc(c * CELL, r * CELL, JUNCTION_R, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 180, 255, 0.15)';
+      ctx.fill();
+    }
+  }
+
+  // 3. Update + draw moving pulses
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i];
+    p.t += p.speed;
+
+    if (p.t >= 1) {
+      pulses.splice(i, 1);
+      spawnPulse();
+      continue;
+    }
+
+    const x = p.seg.x1 + (p.seg.x2 - p.seg.x1) * p.t;
+    const y = p.seg.y1 + (p.seg.y2 - p.seg.y1) * p.t;
+
+    // Outer glow halo — cyan/blue like the logo
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, p.r * 7);
+    halo.addColorStop(0,    `rgba(0, 220, 255, ${p.a * 0.9})`);
+    halo.addColorStop(0.35, `rgba(0, 140, 220, ${p.a * 0.35})`);
+    halo.addColorStop(1,    'rgba(0, 80,  180, 0)');
+    ctx.beginPath();
+    ctx.arc(x, y, p.r * 7, 0, Math.PI * 2);
+    ctx.fillStyle = halo;
+    ctx.fill();
+
+    // Core bright dot
+    ctx.beginPath();
+    ctx.arc(x, y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200, 240, 255, ${p.a})`;
+    ctx.fill();
+
+    // Trailing glow line behind the pulse
+    const trailT = Math.max(0, p.t - 0.10);
+    const tx = p.seg.x1 + (p.seg.x2 - p.seg.x1) * trailT;
+    const ty = p.seg.y1 + (p.seg.y2 - p.seg.y1) * trailT;
+    const trail = ctx.createLinearGradient(tx, ty, x, y);
+    trail.addColorStop(0, 'rgba(0, 200, 255, 0)');
+    trail.addColorStop(1, `rgba(0, 200, 255, ${p.a * 0.55})`);
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(x, y);
+    ctx.strokeStyle = trail;
+    ctx.lineWidth   = p.r * 1.2;
+    ctx.stroke();
+  }
+
+  requestAnimationFrame(draw);
+}
+
+// ── Boot ────────────────────────────────────────────────
+init();
+draw();
+window.addEventListener('resize', init);
+
+// ═══════════════════════════════════════════════════════
+//  COPY ADDRESS
+// ═══════════════════════════════════════════════════════
+function copyAddress() {
+  const addr = document.getElementById('token-addr').textContent.trim();
+  navigator.clipboard.writeText(addr).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => btn.textContent = 'Copiar', 2000);
+  });
+}
 </script>
-<script src="https://www.chatbase.co/chatbot-iframe/7JCVL2yn47kxVlvyZDU38"
 </body>
 </html>
-<fix: chatbase script to load chatbot>
-  
