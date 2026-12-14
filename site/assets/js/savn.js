@@ -414,7 +414,7 @@
     d.setAttribute('aria-labelledby', 'age-gate-title');
     d.setAttribute('aria-describedby', 'age-gate-text');
     d.innerHTML =
-      '<img class="age-gate__logo" src="/assets/img/marca/savn-principal-lavanda.svg" alt="SAVN" width="180" height="41">' +
+      '<img class="age-gate__logo" src="/assets/img/marca/sativa-network-principal-lavanda.svg" alt="SATIVA NETWORK" width="300" height="25">' +
       '<h2 class="age-gate__title" id="age-gate-title">Contenido para mayores de 21 años</h2>' +
       '<p class="age-gate__text" id="age-gate-text">Este sitio contiene información sobre cannabis medicinal y cáñamo. Para ingresar, confirmá que tenés 21 años o más.</p>' +
       '<div class="age-gate__actions">' +
