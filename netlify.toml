@@ -1,0 +1,8 @@
+# Web corporativa SAVN · sativa network
+# Sitio estatico (HTML/CSS/JS sin compilacion): Netlify publica solo la carpeta site/.
+# Redirecciones y cabeceras: site/_redirects y site/_headers.
+# Formulario: Netlify Forms ("contacto"); el aviso por mail se configura en el panel de Netlify.
+[build]
+  base = "/"
+  publish = "site"
+  command = ""
