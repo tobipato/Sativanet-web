@@ -1303,18 +1303,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .age-gate__denied p { font-size: 15.5px; line-height: 1.6; }
 .age-gate__back { margin-top: 18px; padding: 8px 4px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--lavanda); border-bottom: 1px solid var(--line-lav); }
 
-/* firma del encabezado: SATIVA NETWORK con la V botanica (proporcion 11,8:1) */
-.brand img { width: 270px; }
-@media (min-width: 1280px) and (max-width: 1439px) { .brand img { width: 220px; } }
+/* solo en el Home: firma SATIVA NETWORK con la V botanica (proporcion 11,8:1).
+   Las demas paginas conservan SAVN con las medidas definidas mas arriba. */
+.brand--wordmark img { width: 270px; }
+@media (min-width: 1280px) and (max-width: 1439px) { .brand--wordmark img { width: 220px; } }
 /* 1280-1365: el menu completo queda justo; firma y espacios un poco mas compactos */
 @media (min-width: 1280px) and (max-width: 1365px) {
-  .brand img { width: 200px; }
-  .site-header__inner { gap: 24px; }
-  .site-nav { gap: 22px; }
-  .nav-list { gap: 16px; }
+  .brand--wordmark img { width: 200px; }
+  .has-video-hero .site-header__inner { gap: 24px; }
+  .has-video-hero .site-nav { gap: 22px; }
+  .has-video-hero .nav-list { gap: 16px; }
 }
-@media (max-width: 1279px) { .brand img { width: 250px; } }
-@media (max-width: 480px) { .brand img { width: 196px; } }
-@media (max-width: 400px) { .brand img { width: 186px; } }
-@media (max-width: 360px) { .brand img { width: 158px; } }
-.age-gate__logo { width: 300px; max-width: 100%; }
+@media (max-width: 1279px) { .brand--wordmark img { width: 250px; } }
+@media (max-width: 480px) { .brand--wordmark img { width: 196px; } }
+@media (max-width: 400px) { .brand--wordmark img { width: 186px; } }
+@media (max-width: 360px) { .brand--wordmark img { width: 158px; } }
+.age-gate__logo--wordmark { width: 300px; max-width: 100%; }

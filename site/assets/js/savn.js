@@ -411,10 +411,16 @@
     var d = document.createElement('dialog');
     if (typeof d.showModal !== 'function') return;
     d.className = 'age-gate';
+    // la firma es la misma del encabezado de la pagina: SATIVA NETWORK en el Home, SAVN en el resto
+    var brandImg = document.querySelector('.brand img');
+    var wordmark = !!document.querySelector('.brand--wordmark');
+    var logoHTML = '<img class="age-gate__logo' + (wordmark ? ' age-gate__logo--wordmark' : '') + '" src="' +
+      (brandImg ? brandImg.getAttribute('src') : '/assets/img/marca/savn-principal-lavanda.svg') + '" alt="' +
+      (brandImg ? brandImg.getAttribute('alt') : 'SAVN') + '" width="' + (wordmark ? 300 : 180) + '" height="' + (wordmark ? 25 : 41) + '">';
     d.setAttribute('aria-labelledby', 'age-gate-title');
     d.setAttribute('aria-describedby', 'age-gate-text');
     d.innerHTML =
-      '<img class="age-gate__logo" src="/assets/img/marca/sativa-network-principal-lavanda.svg" alt="SATIVA NETWORK" width="300" height="25">' +
+      logoHTML +
       '<h2 class="age-gate__title" id="age-gate-title">Contenido para mayores de 21 años</h2>' +
       '<p class="age-gate__text" id="age-gate-text">Este sitio contiene información sobre cannabis medicinal y cáñamo. Para ingresar, confirmá que tenés 21 años o más.</p>' +
       '<div class="age-gate__actions">' +
